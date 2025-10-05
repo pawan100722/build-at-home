@@ -1,0 +1,82 @@
+.workout-container{
+  width: 400px;
+  height: 250px;
+  border: 2px solid black;
+  display: flex;
+  border-radius: 20px;
+  cursor: pointer;
+  box-shadow: 2px 2px black;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 5px;
+  gap: 15px;
+  transform: scale(1);
+  transition: transform 0.2s linear;
+  background: linear-gradient(#edede9,#D6CCC2,#F5EBE0,#E3D5CA,#D5BDAF);
+}
+
+.workout-container:hover{
+  transform: scale(1.02);
+}
+
+.workout-image{
+  height: 90%;
+  border-radius: 20px;
+}
+
+.workout-text-container{
+  height: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.workout-title{
+  word-break: break-all;
+  font-size: 1.7rem;
+  font-weight: bolder;
+}
+
+.workout-target-muscle{
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+/* @keyframes image-animation {
+     0%{
+      border-radius: 0%;
+      transform: rotate(0);
+     }
+
+     50%{
+      border-radius: 50%;
+      transform: rotate(5deg);
+     }
+
+     100%{
+      border-radius: 0%;
+     }
+} */
+
+@media (max-width: 400px){
+  .workout-container{
+    width: 350px;
+    height: 250px;
+    flex-direction: column;
+    padding: 10px;
+  }
+  .workout-image{
+    width: 70%;
+    height: 55%;
+  }
+
+  .workout-text-container{
+    /* justify-content: space-evenly; */
+    align-items: center;
+    width: 80%;
+  }
+
+  .workout-title{
+    font-size: 1.2rem;
+  }
+}

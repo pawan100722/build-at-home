@@ -1,0 +1,9 @@
+.workout-list-container{
+  padding: 20px;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 50px;
+  background: radial-gradient( white, black);
+}
