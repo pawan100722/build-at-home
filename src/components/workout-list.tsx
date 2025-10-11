@@ -1,10 +1,19 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
+
 import "../styles/workout-list.css";
+import { BackIcon } from "../icons/back-icon.tsx";
 import { Workout } from "./workout";
 import { WorkoutDto } from "../dtos/data-dto";
+import { CurrentWorkout } from "./current-workout.tsx";
 export const WorkoutList = () => {
-  const [selectedWorkout, setSelectedWorkout] = useState<null | WorkoutDto>(null);
+  const initialWorkout: WorkoutDto = useMemo(() => {
+    return { id: "", workoutImage: "", workoutName: "", targetMuscle: "" };
+  }, []);
+
+  const [isWorkoutSelected, setIsWorkoutSelected] =useState<boolean>(false);
+  const [selectedWorkout, setSelectedWorkout] =
+    useState<WorkoutDto>(initialWorkout);
   const data: WorkoutDto[] = [
     {
       id: uuidv4(),
@@ -43,17 +52,39 @@ export const WorkoutList = () => {
     },
   ];
 
+  const handleBackClick = () => {
+    setSelectedWorkout(initialWorkout);
+    setIsWorkoutSelected(false);
+  };
+
+  const handleWorkoutSelectClick=(workout: WorkoutDto)=>{
+    setSelectedWorkout(workout);
+    setIsWorkoutSelected(true);
+  }
+
   return (
-    <div className="workout-list-container">
-      {!selectedWorkout &&
+    <div className={`workout-list-container`} title="Back">
+      <div
+        className={`workout-list-back-icon ${isWorkoutSelected?'display-block':'display-none'}`}
+        onClick={handleBackClick}
+      >
+        <BackIcon />
+      </div>
+      {!isWorkoutSelected &&
         data.map((workout: WorkoutDto) => (
           <Workout
             key={workout?.id}
             propData={{ ...workout }}
-            clickHandler={setSelectedWorkout}
+            clickHandler={handleWorkoutSelectClick}
           />
         ))}
       {/* {selectedWorkout && <h2>{JSON.stringify(selectedWorkout)}</h2>} */}
+
+      {isWorkoutSelected ? (
+        <CurrentWorkout selectedWorkout={selectedWorkout} />
+      ) : (
+        ""
+      )}
     </div>
   );
 };

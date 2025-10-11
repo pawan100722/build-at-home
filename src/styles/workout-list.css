@@ -7,3 +7,19 @@
   gap: 50px;
   background: radial-gradient( white, black);
 }
+
+.workout-list-back-icon{
+  width: 40px;
+  color: white;
+  cursor:pointer;
+  position: fixed;
+  left: 5%;
+}
+
+.display-none{
+  display:none
+}
+
+.display-block{
+  display:block
+}
