@@ -4,3 +4,11 @@ export interface WorkoutDto {
   workoutName: string;
   targetMuscle: string;
 }
+
+export interface CurrentWorkoutDto{
+  id: string,
+  // startTime: string;
+  // endTime:string;
+  // timeTaken: string;
+  repCount:number;
+}
