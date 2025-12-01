@@ -1,0 +1,1 @@
+export const L_S_WORKOUT_DATA_KEY= 'build_at_home_workout_data';

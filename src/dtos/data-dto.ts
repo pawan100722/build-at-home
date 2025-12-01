@@ -12,3 +12,9 @@ export interface CurrentWorkoutDto{
   // timeTaken: string;
   repCount:number;
 }
+
+export interface WorkoutDataDto{
+  id: string;
+  workoutName: string;
+  totalReps: number;
+}

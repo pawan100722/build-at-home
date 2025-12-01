@@ -2,24 +2,39 @@ import { v4 as uuidv4 } from "uuid";
 
 import '../styles/current-workout.css';
 import { CurrentWorkoutPropDto } from "../dtos/components-dto";
-import { useState } from 'react';
-import { CurrentWorkoutDto } from '../dtos/data-dto';
+import { useEffect, useState } from 'react';
+import * as CONSTANT from '../services/CONSTANTS';
+import {saveLocalData} from '../services/local-storage-service';
+import { CurrentWorkoutDto, WorkoutDataDto } from '../dtos/data-dto';
 export const CurrentWorkout = ({ selectedWorkout }: CurrentWorkoutPropDto) => {
 
   const currentInitialWorkout: CurrentWorkoutDto = {
     id: "",
-    // startTime: "",
-    // endTime: "",
-    // timeTaken: "",
     repCount: 0,
   };
+  
+  
+
 
   const [totalRep, setTotalRep] = useState<number>(0);
   const [currentRepCount, setCurrentRepCount] = useState<number>(10);
   const [currentWorkoutData, setCurrentWorkoutData]=useState<CurrentWorkoutDto[]>([currentInitialWorkout]);
 
+
+  useEffect(()=>{
+    const workoutData: WorkoutDataDto = {
+      id: uuidv4(),
+      workoutName: selectedWorkout?.workoutName,
+      totalReps: totalRep,
+    };
+
+    saveLocalData(CONSTANT.L_S_WORKOUT_DATA_KEY, [workoutData]);
+  },[totalRep])
+
+
   //Used to show the prev rep count
   const prevReps = currentWorkoutData[currentWorkoutData.length-1].repCount;
+
 
   
 
